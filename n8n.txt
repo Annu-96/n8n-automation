@@ -1,0 +1,312 @@
+n8n 
+
+{
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1cGemmNryqSokza7BDCxNLORdE03aXOX0Vj974s9OGD0/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cGemmNryqSokza7BDCxNLORdE03aXOX0Vj974s9OGD0/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -3552,
+        -2592
+      ],
+      "id": "82ff80ae-f9a8-4b7a-81d3-3760b5764d35",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "tHk4fnCjl6mWzdwM",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ca1919fa-9dce-4fe5-a7c0-0b2fd82e8c19",
+              "name": "Name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "d4d1f59d-0363-4124-a263-cfe16ef71347",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "df311b4e-89b9-4855-86cd-a2449588c795",
+              "name": "Target Role",
+              "value": "={{ $json['Target Role'] }}",
+              "type": "string"
+            },
+            {
+              "id": "09b597d0-8f93-4d9c-9cb1-bafae462a45e",
+              "name": "Skills",
+              "value": "={{ $json.Skills }}",
+              "type": "string"
+            },
+            {
+              "id": "b645cbb6-5d18-4682-967e-3e7941f93524",
+              "name": "Project 1 Summary",
+              "value": "={{ $json['Project 1 Summary'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3184,
+        -2592
+      ],
+      "id": "31535b31-44fc-42bc-b62e-0f80970c38ad",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "(\"Job Title 1\" OR \"Job Title 2\" OR \"Alternative Title\")\nAND (\"Primary Skill 1\" OR \"Primary Skill 2\" OR \"Primary Tool\")\nAND (\"Industry\" OR \"Domain\")\nAND (\"Location\" OR \"Remote\")\nNOT (\"Intern\" OR \"Junior\" OR \"Unpaid\")",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2976,
+        -2592
+      ],
+      "id": "3bcdb825-07c6-443d-8f71-fb860b6d5b46",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2976,
+        -2416
+      ],
+      "id": "41200fc8-1fad-4819-8694-d832eb3418fb",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "jLzu4XAi96MWn0RY",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cGemmNryqSokza7BDCxNLORdE03aXOX0Vj974s9OGD0",
+          "mode": "list",
+          "cachedResultName": " n8ntest",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cGemmNryqSokza7BDCxNLORdE03aXOX0Vj974s9OGD0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 830694927,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cGemmNryqSokza7BDCxNLORdE03aXOX0Vj974s9OGD0/edit#gid=830694927"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "output"
+          ],
+          "schema": [
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2656,
+        -2592
+      ],
+      "id": "f7f2dfe6-fabd-4413-8fc5-6b86b8cc9ac9",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OzFf9RbGFKjQzLuU",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rock2022idk@gmail.com",
+        "subject": "My linkedin post was generated",
+        "message": "me happy to create ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -2448,
+        -2592
+      ],
+      "id": "8ba64dbb-91a9-4985-abee-baf2f66bb8af",
+      "name": "Send a message",
+      "webhookId": "c7676a42-d060-4a7a-87bb-441f2c814280",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7IOAAb9v3sXMvypJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        -2240,
+        -2592
+      ],
+      "id": "866eefbf-5135-4e6a-9021-a2b9ffef7a47",
+      "name": "Create a post"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "5060877383",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -3344,
+        -2592
+      ],
+      "id": "e5f608df-255f-4b3e-b960-d23f8f45affe",
+      "name": "Get a file",
+      "webhookId": "b62efceb-df23-4d56-9d47-e5e9b685b3b0",
+      "credentials": {
+        "telegramApi": {
+          "id": "50IRziLc6qLNEtYf",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "55fa84da6fe25a7788c81dd4f0b7b09edf4afa63704e0e6c60c50c5843355c77"
+  }
+}
